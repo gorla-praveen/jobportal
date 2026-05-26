@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Listings - JobEntry</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span><i class="fa fa-phone"></i> +1 (800) 123-4567</span>
+      <span><i class="fa fa-envelope"></i> hello@jobentry.com</span>
+    </div>
+    <div class="topbar-right">
+      <a href="employer-dashboard.html"><i class="fa fa-building"></i> For Employers</a>
+      <a href="#"><i class="fa fa-sign-in-alt"></i> Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">Job<span>Entry</span></a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link active">Jobs <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="jobs.html">Job Listings</a>
+          <a href="apply.html">Apply for Job</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Pages <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="employer-dashboard.html">Employer Dashboard</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-right">
+      <a href="employer-dashboard.html" class="btn btn-primary" style="padding:9px 20px;font-size:14px;">Post a Job</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="jobs.html" class="nav-link active">Job Listings</a>
+    <a href="apply.html" class="nav-link">Apply</a>
+    <a href="employer-dashboard.html" class="nav-link">Employer Dashboard</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Job Listings</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Jobs</span>
+    </div>
+  </div>
+</div>
+
+<!-- Jobs Page -->
+<div class="jobs-page">
+  <div class="container">
+
+    <!-- Top Search Bar -->
+    <div class="search-bar">
+      <i class="fa fa-search"></i>
+      <input type="text" id="job-search" placeholder="Search by title, company, or keyword...">
+      <select style="border:none;outline:none;font-family:var(--font-body);font-size:14px;color:var(--text-mid);background:transparent;cursor:pointer;">
+        <option>All Locations</option>
+        <option>New York</option>
+        <option>Remote</option>
+        <option>San Francisco</option>
+        <option>London</option>
+      </select>
+      <a href="#" class="btn btn-primary" style="padding:8px 20px;font-size:13px;flex-shrink:0;">Search</a>
+    </div>
+
+    <div class="jobs-layout">
+      <!-- Filter Sidebar -->
+      <aside class="filter-sidebar">
+        <h3>Filters <a href="#" onclick="location.reload();return false;">Clear All</a></h3>
+
+        <div class="filter-group">
+          <h4>Job Type</h4>
+          <label class="filter-check"><input type="checkbox" value="full-time"> <span>Full Time</span> <span class="count">284</span></label>
+          <label class="filter-check"><input type="checkbox" value="part-time"> <span>Part Time</span> <span class="count">96</span></label>
+          <label class="filter-check"><input type="checkbox" value="remote"> <span>Remote</span> <span class="count">178</span></label>
+          <label class="filter-check"><input type="checkbox" value="internship"> <span>Internship</span> <span class="count">42</span></label>
+          <label class="filter-check"><input type="checkbox" value="contract"> <span>Contract</span> <span class="count">67</span></label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Category</h4>
+          <label class="filter-check"><input type="checkbox" value="tech"> <span>Technology</span> <span class="count">312</span></label>
+          <label class="filter-check"><input type="checkbox" value="design"> <span>Design</span> <span class="count">145</span></label>
+          <label class="filter-check"><input type="checkbox" value="marketing"> <span>Marketing</span> <span class="count">203</span></label>
+          <label class="filter-check"><input type="checkbox" value="finance"> <span>Finance</span> <span class="count">88</span></label>
+          <label class="filter-check"><input type="checkbox" value="hr"> <span>Human Resources</span> <span class="count">54</span></label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Location</h4>
+          <label class="filter-check"><input type="checkbox" value="new-york"> <span>New York</span> <span class="count">156</span></label>
+          <label class="filter-check"><input type="checkbox" value="san-francisco"> <span>San Francisco</span> <span class="count">98</span></label>
+          <label class="filter-check"><input type="checkbox" value="remote"> <span>Remote</span> <span class="count">178</span></label>
+          <label class="filter-check"><input type="checkbox" value="london"> <span>London, UK</span> <span class="count">74</span></label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Experience Level</h4>
+          <label class="filter-check"><input type="checkbox"> <span>Entry Level</span> <span class="count">134</span></label>
+          <label class="filter-check"><input type="checkbox"> <span>Mid Level</span> <span class="count">287</span></label>
+          <label class="filter-check"><input type="checkbox"> <span>Senior Level</span> <span class="count">201</span></label>
+          <label class="filter-check"><input type="checkbox"> <span>Executive</span> <span class="count">48</span></label>
+        </div>
+
+        <div class="filter-group">
+          <h4>Salary Range</h4>
+          <div class="salary-range">
+            <input type="range" class="salary-slider" id="salary-slider" min="20000" max="300000" value="150000" step="5000">
+            <div class="salary-labels">
+              <span>$20k</span>
+              <span id="salary-value">$150,000</span>
+              <span>$300k</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;">Apply Filters</button>
+      </aside>
+
+      <!-- Jobs List -->
+      <div>
+        <div class="jobs-header">
+          <p class="jobs-count">Showing <strong>12</strong> of <strong>1,240</strong> jobs</p>
+          <select class="sort-select">
+            <option>Most Relevant</option>
+            <option>Newest First</option>
+            <option>Highest Salary</option>
+            <option>Most Applied</option>
+          </select>
+        </div>
+
+        <div class="jobs-list">
+
+          <div class="job-card featured" data-type="full-time" data-location="new-york" data-category="tech">
+            <div class="company-logo"><img src="https://themewagon.github.io/jobentry/img/com-logo-1.jpg" alt="Co"></div>
+            <div class="job-info">
+              <h5>Senior Software Engineer</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> New York, USA</span>
+                <span><i class="fa fa-building"></i> TechCorp Inc.</span>
+                <span><i class="fa fa-briefcase"></i> 5+ Years</span>
+              </div>
+              <div class="job-tags">
+                <span class="job-tag full-time">Full Time</span>
+                <span class="job-tag featured">Featured</span>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$120k – $160k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Jan 01, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="full-time" data-location="san-francisco" data-category="marketing">
+            <div class="company-logo"><img src="https://themewagon.github.io/jobentry/img/com-logo-2.jpg" alt="Co"></div>
+            <div class="job-info">
+              <h5>Marketing Manager</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> San Francisco, USA</span>
+                <span><i class="fa fa-building"></i> BrandCo Media</span>
+                <span><i class="fa fa-briefcase"></i> 3–5 Years</span>
+              </div>
+              <div class="job-tags"><span class="job-tag full-time">Full Time</span></div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$85k – $110k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Feb 15, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="remote" data-location="remote" data-category="design">
+            <div class="company-logo"><img src="https://themewagon.github.io/jobentry/img/com-logo-3.jpg" alt="Co"></div>
+            <div class="job-info">
+              <h5>Product Designer</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> Remote</span>
+                <span><i class="fa fa-building"></i> DesignHub</span>
+                <span><i class="fa fa-briefcase"></i> 2–4 Years</span>
+              </div>
+              <div class="job-tags">
+                <span class="job-tag full-time">Full Time</span>
+                <span class="job-tag remote">Remote</span>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$90k – $120k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Mar 10, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card featured" data-type="full-time" data-location="london" data-category="design">
+            <div class="company-logo"><img src="https://themewagon.github.io/jobentry/img/com-logo-4.jpg" alt="Co"></div>
+            <div class="job-info">
+              <h5>Creative Director</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> London, UK</span>
+                <span><i class="fa fa-building"></i> Visionary Agency</span>
+                <span><i class="fa fa-briefcase"></i> 8+ Years</span>
+              </div>
+              <div class="job-tags">
+                <span class="job-tag full-time">Full Time</span>
+                <span class="job-tag featured">Featured</span>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$100k – $140k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Apr 01, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="remote" data-location="remote" data-category="tech">
+            <div class="company-logo"><img src="https://themewagon.github.io/jobentry/img/com-logo-5.jpg" alt="Co"></div>
+            <div class="job-info">
+              <h5>WordPress Developer</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> Remote</span>
+                <span><i class="fa fa-building"></i> WebForge LLC</span>
+                <span><i class="fa fa-briefcase"></i> 1–3 Years</span>
+              </div>
+              <div class="job-tags">
+                <span class="job-tag full-time">Full Time</span>
+                <span class="job-tag remote">Remote</span>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$60k – $85k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> May 20, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="full-time" data-location="new-york" data-category="finance">
+            <div class="company-logo"><div class="logo-text">F</div></div>
+            <div class="job-info">
+              <h5>Financial Analyst</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> New York, USA</span>
+                <span><i class="fa fa-building"></i> FinanceWave</span>
+                <span><i class="fa fa-briefcase"></i> 2–5 Years</span>
+              </div>
+              <div class="job-tags"><span class="job-tag full-time">Full Time</span></div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$75k – $100k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Jun 30, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="part-time" data-location="remote" data-category="marketing">
+            <div class="company-logo"><div class="logo-text">S</div></div>
+            <div class="job-info">
+              <h5>Content Writer</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> Remote</span>
+                <span><i class="fa fa-building"></i> StoryDen Media</span>
+                <span><i class="fa fa-briefcase"></i> 1+ Year</span>
+              </div>
+              <div class="job-tags">
+                <span class="job-tag part-time">Part Time</span>
+                <span class="job-tag remote">Remote</span>
+              </div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$30 – $50/hr</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Jul 01, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+          <div class="job-card" data-type="full-time" data-location="san-francisco" data-category="tech">
+            <div class="company-logo"><div class="logo-text">A</div></div>
+            <div class="job-info">
+              <h5>DevOps Engineer</h5>
+              <div class="job-meta">
+                <span><i class="fa fa-map-marker-alt"></i> San Francisco, USA</span>
+                <span><i class="fa fa-building"></i> ArcCloud Systems</span>
+                <span><i class="fa fa-briefcase"></i> 3+ Years</span>
+              </div>
+              <div class="job-tags"><span class="job-tag full-time">Full Time</span></div>
+            </div>
+            <div class="job-right">
+              <span class="job-salary">$110k – $145k</span>
+              <span class="job-deadline"><i class="fa fa-clock"></i> Aug 15, 2026</span>
+              <a href="apply.html" class="btn btn-primary" style="padding:8px 16px;font-size:13px;">Apply Now</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn"><i class="fa fa-chevron-left"></i></button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">...</button>
+          <button class="page-btn">12</button>
+          <button class="page-btn"><i class="fa fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Job<span>Entry</span></h3>
+          <p>Your trusted career partner connecting talented professionals with world-class companies.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Browse Jobs</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="employer-dashboard.html">Post a Job</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Job Types</h4>
+          <ul class="footer-links">
+            <li><a href="#">Full Time</a></li>
+            <li><a href="#">Part Time</a></li>
+            <li><a href="#">Remote Jobs</a></li>
+            <li><a href="#">Internships</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fa fa-map-marker-alt"></i><span>123 Business Ave, New York</span></li>
+            <li><i class="fa fa-phone"></i><span>+1 (800) 123-4567</span></li>
+            <li><i class="fa fa-envelope"></i><span>hello@jobentry.com</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2025 <a href="#">JobEntry</a>. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="index.html">Home</a><a href="#">Privacy</a><a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

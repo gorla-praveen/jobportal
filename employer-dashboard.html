@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employer Dashboard - JobEntry</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span><i class="fa fa-building"></i> TechCorp Inc. — Employer Dashboard</span>
+    </div>
+    <div class="topbar-right">
+      <a href="index.html"><i class="fa fa-globe"></i> Browse Jobs</a>
+      <a href="#"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">Job<span>Entry</span></a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item"><a href="jobs.html" class="nav-link">Job Listings</a></li>
+      <li class="nav-item"><a href="#" class="nav-link active">Dashboard</a></li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-right">
+      <a href="#post-job" class="btn btn-secondary" style="padding:9px 20px;font-size:14px;" onclick="showPanel('post-job')"><i class="fa fa-plus"></i> Post a Job</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="jobs.html" class="nav-link">Job Listings</a>
+    <a href="employer-dashboard.html" class="nav-link active">Dashboard</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Employer Dashboard</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Dashboard</span>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-grid">
+
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="dash-profile">
+          <div class="dash-avatar">TC</div>
+          <h4>TechCorp Inc.</h4>
+          <span>Premium Employer</span>
+        </div>
+        <nav class="dash-nav">
+          <div class="dash-nav-item active" data-panel="overview" onclick="showPanel('overview')">
+            <i class="fa fa-th-large"></i> Overview
+          </div>
+          <div class="dash-nav-item" data-panel="applications" onclick="showPanel('applications')">
+            <i class="fa fa-file-alt"></i> Applications
+            <span style="margin-left:auto;background:var(--secondary);color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;">24</span>
+          </div>
+          <div class="dash-nav-item" data-panel="my-jobs" onclick="showPanel('my-jobs')">
+            <i class="fa fa-briefcase"></i> My Jobs
+          </div>
+          <div class="dash-nav-item" data-panel="post-job" onclick="showPanel('post-job')">
+            <i class="fa fa-plus-circle"></i> Post a Job
+          </div>
+          <div class="dash-nav-item" data-panel="candidates" onclick="showPanel('candidates')">
+            <i class="fa fa-users"></i> Saved Candidates
+          </div>
+          <div class="dash-nav-item" data-panel="settings" onclick="showPanel('settings')">
+            <i class="fa fa-cog"></i> Account Settings
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="dash-content">
+
+        <!-- Overview Panel -->
+        <div id="overview" class="dash-panel">
+          <div class="dash-metrics">
+            <div class="metric-card">
+              <div class="metric-icon green"><i class="fa fa-briefcase"></i></div>
+              <div class="metric-info"><span>Active Jobs</span><strong>12</strong></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon amber"><i class="fa fa-file-alt"></i></div>
+              <div class="metric-info"><span>Total Applications</span><strong>284</strong></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon blue"><i class="fa fa-eye"></i></div>
+              <div class="metric-info"><span>Profile Views</span><strong>1.8k</strong></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon red"><i class="fa fa-user-check"></i></div>
+              <div class="metric-info"><span>Shortlisted</span><strong>47</strong></div>
+            </div>
+          </div>
+
+          <!-- Recent Applications -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Recent Applications</h3>
+              <button onclick="showPanel('applications')" class="btn btn-outline" style="padding:7px 16px;font-size:13px;">View All</button>
+            </div>
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Applied For</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">James Wilson</strong><br><small>james@email.com</small></td>
+                  <td>Senior Software Engineer</td>
+                  <td>May 22, 2026</td>
+                  <td><span class="status-badge new">New</span></td>
+                  <td><a href="#" style="color:var(--primary);font-size:13px;font-weight:500;">Review</a></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Emma Davis</strong><br><small>emma@email.com</small></td>
+                  <td>Product Designer</td>
+                  <td>May 21, 2026</td>
+                  <td><span class="status-badge shortlisted">Shortlisted</span></td>
+                  <td><a href="#" style="color:var(--primary);font-size:13px;font-weight:500;">Review</a></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Lucas Chen</strong><br><small>lucas@email.com</small></td>
+                  <td>Marketing Manager</td>
+                  <td>May 20, 2026</td>
+                  <td><span class="status-badge reviewed">Reviewed</span></td>
+                  <td><a href="#" style="color:var(--primary);font-size:13px;font-weight:500;">Review</a></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Sophia Patel</strong><br><small>sophia@email.com</small></td>
+                  <td>Senior Software Engineer</td>
+                  <td>May 19, 2026</td>
+                  <td><span class="status-badge shortlisted">Shortlisted</span></td>
+                  <td><a href="#" style="color:var(--primary);font-size:13px;font-weight:500;">Review</a></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Mark Johnson</strong><br><small>mark@email.com</small></td>
+                  <td>WordPress Developer</td>
+                  <td>May 18, 2026</td>
+                  <td><span class="status-badge rejected">Rejected</span></td>
+                  <td><a href="#" style="color:var(--primary);font-size:13px;font-weight:500;">Review</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Active Jobs -->
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Active Job Postings</h3>
+              <button onclick="showPanel('post-job')" class="btn btn-primary" style="padding:7px 16px;font-size:13px;"><i class="fa fa-plus"></i> Post New Job</button>
+            </div>
+            <table class="dash-table">
+              <thead>
+                <tr><th>Job Title</th><th>Applications</th><th>Views</th><th>Deadline</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Senior Software Engineer</strong></td>
+                  <td>42</td><td>1,204</td><td>Jan 01, 2026</td>
+                  <td><span class="status-badge shortlisted">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Product Designer</strong></td>
+                  <td>28</td><td>876</td><td>Mar 10, 2026</td>
+                  <td><span class="status-badge shortlisted">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Marketing Manager</strong></td>
+                  <td>19</td><td>632</td><td>Feb 15, 2026</td>
+                  <td><span class="status-badge shortlisted">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">DevOps Engineer</strong></td>
+                  <td>14</td><td>455</td><td>Aug 15, 2026</td>
+                  <td><span class="status-badge reviewed">Paused</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Applications Panel -->
+        <div id="applications" class="dash-panel" style="display:none;">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>All Applications (284)</h3>
+              <div style="display:flex;gap:10px;">
+                <select style="padding:7px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text-mid);">
+                  <option>All Jobs</option>
+                  <option>Software Engineer</option>
+                  <option>Product Designer</option>
+                  <option>Marketing Manager</option>
+                </select>
+                <select style="padding:7px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text-mid);">
+                  <option>All Status</option>
+                  <option>New</option>
+                  <option>Reviewed</option>
+                  <option>Shortlisted</option>
+                  <option>Rejected</option>
+                </select>
+              </div>
+            </div>
+            <table class="dash-table">
+              <thead>
+                <tr><th>Candidate</th><th>Applied For</th><th>Experience</th><th>Applied</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">James Wilson</strong><br><small>james@email.com</small></td>
+                  <td>Software Engineer</td><td>6 years</td><td>May 22</td>
+                  <td><span class="status-badge new">New</span></td>
+                  <td style="display:flex;gap:8px;">
+                    <button onclick="this.closest('tr').querySelector('.status-badge').className='status-badge shortlisted';this.closest('tr').querySelector('.status-badge').textContent='Shortlisted'" style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Shortlist</button>
+                    <button onclick="this.closest('tr').querySelector('.status-badge').className='status-badge rejected';this.closest('tr').querySelector('.status-badge').textContent='Rejected'" style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Emma Davis</strong><br><small>emma@email.com</small></td>
+                  <td>Product Designer</td><td>4 years</td><td>May 21</td>
+                  <td><span class="status-badge shortlisted">Shortlisted</span></td>
+                  <td style="display:flex;gap:8px;">
+                    <button style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Interview</button>
+                    <button style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Lucas Chen</strong><br><small>lucas@email.com</small></td>
+                  <td>Marketing Manager</td><td>5 years</td><td>May 20</td>
+                  <td><span class="status-badge reviewed">Reviewed</span></td>
+                  <td style="display:flex;gap:8px;">
+                    <button onclick="this.closest('tr').querySelector('.status-badge').className='status-badge shortlisted';this.closest('tr').querySelector('.status-badge').textContent='Shortlisted'" style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Shortlist</button>
+                    <button onclick="this.closest('tr').querySelector('.status-badge').className='status-badge rejected';this.closest('tr').querySelector('.status-badge').textContent='Rejected'" style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Sophia Patel</strong><br><small>sophia@email.com</small></td>
+                  <td>Software Engineer</td><td>7 years</td><td>May 19</td>
+                  <td><span class="status-badge shortlisted">Shortlisted</span></td>
+                  <td style="display:flex;gap:8px;">
+                    <button style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Interview</button>
+                    <button style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Reject</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong style="color:var(--text-dark);">Mark Johnson</strong><br><small>mark@email.com</small></td>
+                  <td>WordPress Developer</td><td>2 years</td><td>May 18</td>
+                  <td><span class="status-badge rejected">Rejected</span></td>
+                  <td style="display:flex;gap:8px;">
+                    <button style="background:var(--bg-section);color:var(--text-mid);border:none;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;">Reconsider</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- My Jobs Panel -->
+        <div id="my-jobs" class="dash-panel" style="display:none;">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>My Job Postings</h3>
+              <button onclick="showPanel('post-job')" class="btn btn-primary" style="padding:7px 16px;font-size:13px;"><i class="fa fa-plus"></i> Post New</button>
+            </div>
+            <div style="display:grid;gap:14px;">
+              <div class="job-card">
+                <div class="company-logo"><div class="logo-text">SE</div></div>
+                <div class="job-info">
+                  <h5>Senior Software Engineer</h5>
+                  <div class="job-meta">
+                    <span><i class="fa fa-map-marker-alt"></i> New York, USA</span>
+                    <span><i class="fa fa-users"></i> 42 Applications</span>
+                    <span><i class="fa fa-eye"></i> 1,204 Views</span>
+                  </div>
+                  <div class="job-tags"><span class="job-tag full-time">Full Time</span><span class="job-tag featured">Featured</span></div>
+                </div>
+                <div class="job-right">
+                  <span class="job-salary">$120k – $160k</span>
+                  <span class="job-deadline">Closes: Jan 01, 2026</span>
+                  <div style="display:flex;gap:8px;">
+                    <button style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="fa fa-edit"></i> Edit</button>
+                    <button style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="fa fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="job-card">
+                <div class="company-logo"><div class="logo-text">PD</div></div>
+                <div class="job-info">
+                  <h5>Product Designer</h5>
+                  <div class="job-meta">
+                    <span><i class="fa fa-map-marker-alt"></i> Remote</span>
+                    <span><i class="fa fa-users"></i> 28 Applications</span>
+                    <span><i class="fa fa-eye"></i> 876 Views</span>
+                  </div>
+                  <div class="job-tags"><span class="job-tag full-time">Full Time</span><span class="job-tag remote">Remote</span></div>
+                </div>
+                <div class="job-right">
+                  <span class="job-salary">$90k – $120k</span>
+                  <span class="job-deadline">Closes: Mar 10, 2026</span>
+                  <div style="display:flex;gap:8px;">
+                    <button style="background:var(--primary-light);color:var(--primary);border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="fa fa-edit"></i> Edit</button>
+                    <button style="background:#fce4ec;color:#c62828;border:none;border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;font-family:var(--font-body);font-weight:600;"><i class="fa fa-trash"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post a Job Panel -->
+        <div id="post-job" class="dash-panel" style="display:none;">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Post a New Job</h3>
+            </div>
+            <div class="post-job-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Job Title <span class="req">*</span></label>
+                  <input type="text" placeholder="e.g. Senior React Developer">
+                </div>
+                <div class="form-group">
+                  <label>Job Category <span class="req">*</span></label>
+                  <select>
+                    <option>Technology</option>
+                    <option>Design</option>
+                    <option>Marketing</option>
+                    <option>Finance</option>
+                    <option>Human Resources</option>
+                    <option>Customer Service</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Location <span class="req">*</span></label>
+                  <input type="text" placeholder="City, Country or Remote">
+                </div>
+                <div class="form-group">
+                  <label>Job Type <span class="req">*</span></label>
+                  <select>
+                    <option>Full Time</option>
+                    <option>Part Time</option>
+                    <option>Remote</option>
+                    <option>Contract</option>
+                    <option>Internship</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Salary Range</label>
+                  <input type="text" placeholder="e.g. $80,000 – $110,000">
+                </div>
+                <div class="form-group">
+                  <label>Experience Required</label>
+                  <select>
+                    <option>Entry Level (0–1 year)</option>
+                    <option>Mid Level (1–3 years)</option>
+                    <option>Senior (3–5 years)</option>
+                    <option>Lead (5–8 years)</option>
+                    <option>Executive (8+ years)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Number of Vacancies</label>
+                  <input type="number" placeholder="e.g. 3" min="1">
+                </div>
+                <div class="form-group">
+                  <label>Application Deadline</label>
+                  <input type="date">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Job Description <span class="req">*</span></label>
+                <textarea rows="6" placeholder="Describe the role, responsibilities, and what the candidate will be working on..." style="resize:vertical;"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Requirements & Qualifications</label>
+                <textarea rows="5" placeholder="List required skills, qualifications, education, and experience..." style="resize:vertical;"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Benefits & Perks</label>
+                <textarea rows="4" placeholder="Health insurance, 401k, remote work options, stock options..." style="resize:vertical;"></textarea>
+              </div>
+              <div style="display:flex;gap:14px;">
+                <button onclick="alert('Job posted successfully! It is now live on JobEntry.');showPanel('my-jobs')" class="btn btn-primary btn-lg"><i class="fa fa-upload"></i> Publish Job</button>
+                <button class="btn btn-outline btn-lg"><i class="fa fa-save"></i> Save Draft</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candidates Panel -->
+        <div id="candidates" class="dash-panel" style="display:none;">
+          <div class="dash-card">
+            <div class="dash-card-header">
+              <h3>Saved Candidates</h3>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;">
+              <div style="background:var(--bg-light);border-radius:var(--radius-lg);padding:20px;border:1.5px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                  <div style="width:48px;height:48px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:var(--font-display);">JW</div>
+                  <div><strong style="color:var(--text-dark);font-size:14px;">James Wilson</strong><br><small style="color:var(--text-light);">Software Engineer</small></div>
+                </div>
+                <div style="font-size:13px;color:var(--text-mid);margin-bottom:14px;"><i class="fa fa-map-marker-alt" style="color:var(--primary);margin-right:5px;"></i>New York • 6 years exp.</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">React</span>
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Node.js</span>
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">AWS</span>
+                </div>
+                <button style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);padding:8px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;">Contact Candidate</button>
+              </div>
+              <div style="background:var(--bg-light);border-radius:var(--radius-lg);padding:20px;border:1.5px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                  <div style="width:48px;height:48px;border-radius:50%;background:#fff3e0;color:var(--secondary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:var(--font-display);">ED</div>
+                  <div><strong style="color:var(--text-dark);font-size:14px;">Emma Davis</strong><br><small style="color:var(--text-light);">Product Designer</small></div>
+                </div>
+                <div style="font-size:13px;color:var(--text-mid);margin-bottom:14px;"><i class="fa fa-map-marker-alt" style="color:var(--primary);margin-right:5px;"></i>Remote • 4 years exp.</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Figma</span>
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">UX Research</span>
+                </div>
+                <button style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);padding:8px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;">Contact Candidate</button>
+              </div>
+              <div style="background:var(--bg-light);border-radius:var(--radius-lg);padding:20px;border:1.5px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                  <div style="width:48px;height:48px;border-radius:50%;background:#e3f2fd;color:#1565c0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;font-family:var(--font-display);">SP</div>
+                  <div><strong style="color:var(--text-dark);font-size:14px;">Sophia Patel</strong><br><small style="color:var(--text-light);">Full Stack Developer</small></div>
+                </div>
+                <div style="font-size:13px;color:var(--text-mid);margin-bottom:14px;"><i class="fa fa-map-marker-alt" style="color:var(--primary);margin-right:5px;"></i>San Francisco • 7 years exp.</div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Python</span>
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Django</span>
+                  <span style="background:#e8f5ef;color:#1a6b4a;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;">Vue</span>
+                </div>
+                <button style="width:100%;background:var(--primary);color:#fff;border:none;border-radius:var(--radius);padding:8px;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;">Contact Candidate</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settings" class="dash-panel" style="display:none;">
+          <div class="dash-card">
+            <div class="dash-card-header"><h3>Company Profile Settings</h3></div>
+            <div class="post-job-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Company Name</label>
+                  <input type="text" value="TechCorp Inc.">
+                </div>
+                <div class="form-group">
+                  <label>Industry</label>
+                  <select>
+                    <option selected>Technology</option>
+                    <option>Finance</option>
+                    <option>Healthcare</option>
+                    <option>Education</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" value="hr@techcorp.com">
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="tel" value="+1 (212) 555-0100">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Website</label>
+                <input type="url" value="https://techcorp.com">
+              </div>
+              <div class="form-group">
+                <label>Company Description</label>
+                <textarea rows="4" style="resize:vertical;">TechCorp Inc. is a global technology company specializing in enterprise software solutions and cloud services, serving clients in 50+ countries worldwide.</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Company Size</label>
+                  <select>
+                    <option>1–10 employees</option>
+                    <option>11–50 employees</option>
+                    <option>51–200 employees</option>
+                    <option>201–1000 employees</option>
+                    <option selected>1000–5000 employees</option>
+                    <option>5000+ employees</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Year Founded</label>
+                  <input type="text" value="1994">
+                </div>
+              </div>
+              <button onclick="alert('Settings saved successfully!')" class="btn btn-primary btn-lg"><i class="fa fa-save"></i> Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2025 <a href="#">JobEntry</a>. All Rights Reserved. — Employer Dashboard</p>
+      <div class="footer-bottom-links">
+        <a href="index.html">Homepage</a>
+        <a href="jobs.html">Browse Jobs</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function showPanel(id) {
+  document.querySelectorAll('.dash-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.dash-nav-item').forEach(n => n.classList.remove('active'));
+  const panel = document.getElementById(id);
+  if (panel) panel.style.display = '';
+  const navItem = document.querySelector(`.dash-nav-item[data-panel="${id}"]`);
+  if (navItem) navItem.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply for Job - JobEntry</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-left">
+      <span><i class="fa fa-phone"></i> +1 (800) 123-4567</span>
+      <span><i class="fa fa-envelope"></i> hello@jobentry.com</span>
+    </div>
+    <div class="topbar-right">
+      <a href="employer-dashboard.html"><i class="fa fa-building"></i> For Employers</a>
+      <a href="#"><i class="fa fa-sign-in-alt"></i> Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">Job<span>Entry</span></a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+      <li class="nav-item">
+        <a href="#" class="nav-link active">Jobs <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="jobs.html">Job Listings</a>
+          <a href="apply.html">Apply for Job</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#" class="nav-link">Pages <i class="fa fa-chevron-down"></i></a>
+        <div class="dropdown-menu">
+          <a href="employer-dashboard.html">Employer Dashboard</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="navbar-right">
+      <a href="employer-dashboard.html" class="btn btn-primary" style="padding:9px 20px;font-size:14px;">Post a Job</a>
+    </div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="jobs.html" class="nav-link">Job Listings</a>
+    <a href="apply.html" class="nav-link active">Apply</a>
+    <a href="employer-dashboard.html" class="nav-link">Employer Dashboard</a>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Apply for Job</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="jobs.html">Jobs</a>
+      <span>/</span>
+      <span>Apply</span>
+    </div>
+  </div>
+</div>
+
+<!-- Apply Page -->
+<div class="apply-page">
+  <div class="container">
+    <div class="apply-layout">
+
+      <!-- Application Form -->
+      <div class="apply-form-wrap">
+        <h2>Submit Your Application</h2>
+        <p>Applying for: <strong>Senior Software Engineer</strong> at TechCorp Inc.</p>
+
+        <form id="apply-form">
+          <!-- Personal Info -->
+          <h3 style="font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <i class="fa fa-user" style="color:var(--primary);margin-right:8px;"></i> Personal Information
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" placeholder="Doe" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span class="req">*</span></label>
+              <input type="tel" placeholder="+1 (555) 000-0000" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>City / Location</label>
+              <input type="text" placeholder="New York, USA">
+            </div>
+            <div class="form-group">
+              <label>LinkedIn Profile</label>
+              <input type="url" placeholder="https://linkedin.com/in/...">
+            </div>
+          </div>
+
+          <!-- Professional Info -->
+          <h3 style="font-size:15px;font-weight:600;color:var(--text-dark);margin:24px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <i class="fa fa-briefcase" style="color:var(--primary);margin-right:8px;"></i> Professional Details
+          </h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Years of Experience <span class="req">*</span></label>
+              <select required>
+                <option value="">Select experience</option>
+                <option>Less than 1 year</option>
+                <option>1 – 2 years</option>
+                <option>3 – 5 years</option>
+                <option>5 – 10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Current / Last Job Title</label>
+              <input type="text" placeholder="e.g. Software Engineer">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Key Skills <span class="req">*</span></label>
+            <input type="text" placeholder="e.g. React, Node.js, Python, AWS..." required>
+          </div>
+
+          <div class="form-group">
+            <label>Expected Salary</label>
+            <select>
+              <option value="">Select range</option>
+              <option>$40,000 – $60,000</option>
+              <option>$60,000 – $80,000</option>
+              <option>$80,000 – $100,000</option>
+              <option>$100,000 – $130,000</option>
+              <option>$130,000 – $160,000</option>
+              <option>$160,000+</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Cover Letter <span class="req">*</span></label>
+            <textarea rows="5" placeholder="Tell us why you're the perfect fit for this role. Highlight your relevant experience, key achievements, and what excites you about this opportunity..." required style="resize:vertical;"></textarea>
+          </div>
+
+          <!-- Resume Upload -->
+          <h3 style="font-size:15px;font-weight:600;color:var(--text-dark);margin:24px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <i class="fa fa-file-upload" style="color:var(--primary);margin-right:8px;"></i> Resume / CV
+          </h3>
+
+          <div class="file-upload" id="file-drop">
+            <i class="fa fa-cloud-upload-alt"></i>
+            <p>Drag & drop your resume here, or click to browse</p>
+            <span>PDF, DOC, DOCX — Max 5MB</span>
+            <input type="file" id="resume-file" accept=".pdf,.doc,.docx">
+          </div>
+
+          <!-- Portfolio -->
+          <div class="form-group" style="margin-top:20px;">
+            <label>Portfolio / Website URL</label>
+            <input type="url" placeholder="https://yourportfolio.com">
+          </div>
+
+          <!-- Additional Info -->
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <select>
+              <option value="">Select one</option>
+              <option>LinkedIn</option>
+              <option>Google Search</option>
+              <option>Friend / Referral</option>
+              <option>Job Board</option>
+              <option>Social Media</option>
+              <option>Company Website</option>
+            </select>
+          </div>
+
+          <!-- Availability -->
+          <div class="form-row">
+            <div class="form-group">
+              <label>Available Start Date</label>
+              <input type="date">
+            </div>
+            <div class="form-group">
+              <label>Preferred Work Mode</label>
+              <select>
+                <option>On-site</option>
+                <option>Remote</option>
+                <option>Hybrid</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Agreement -->
+          <div class="form-check">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">I confirm that all information provided is accurate and I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of JobEntry.</label>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Submit Application</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="apply-sidebar">
+
+        <!-- Job Summary -->
+        <div class="job-summary-card">
+          <h3>Job Summary</h3>
+          <div class="summary-item">
+            <i class="fa fa-briefcase"></i>
+            <div><span>Position</span><p>Senior Software Engineer</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-building"></i>
+            <div><span>Company</span><p>TechCorp Inc.</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-map-marker-alt"></i>
+            <div><span>Location</span><p>New York, USA</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-clock"></i>
+            <div><span>Job Type</span><p>Full Time</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-dollar-sign"></i>
+            <div><span>Salary</span><p>$120,000 – $160,000 / year</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-calendar-alt"></i>
+            <div><span>Deadline</span><p>January 01, 2026</p></div>
+          </div>
+          <div class="summary-item">
+            <i class="fa fa-users"></i>
+            <div><span>Vacancies</span><p>3 Positions</p></div>
+          </div>
+        </div>
+
+        <!-- Company Info -->
+        <div class="company-card">
+          <h3>About the Company</h3>
+          <div class="company-logo-big"><img src="https://themewagon.github.io/jobentry/img/com-logo-1.jpg" alt="TechCorp" style="width:100%;height:100%;object-fit:cover;"></div>
+          <h4>TechCorp Inc.</h4>
+          <p>Global technology leader • 5,000+ employees</p>
+          <div class="company-stats">
+            <div class="company-stat"><strong>12</strong><span>Open Jobs</span></div>
+            <div class="company-stat"><strong>4.7★</strong><span>Rating</span></div>
+            <div class="company-stat"><strong>1994</strong><span>Founded</span></div>
+            <div class="company-stat"><strong>5k+</strong><span>Employees</span></div>
+          </div>
+          <a href="#" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:14px;font-size:13px;"><i class="fa fa-external-link-alt"></i> View Company</a>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-card">
+          <h3><i class="fa fa-lightbulb" style="color:var(--secondary);margin-right:8px;"></i> Application Tips</h3>
+          <div class="tips-list">
+            <div class="tip-item"><i class="fa fa-check-circle"></i><span>Tailor your cover letter to highlight relevant experience for this specific role.</span></div>
+            <div class="tip-item"><i class="fa fa-check-circle"></i><span>Keep your resume clean, concise, and updated with recent achievements.</span></div>
+            <div class="tip-item"><i class="fa fa-check-circle"></i><span>Include quantifiable results — numbers make your impact stand out.</span></div>
+            <div class="tip-item"><i class="fa fa-check-circle"></i><span>Double-check for spelling and grammar errors before submitting.</span></div>
+            <div class="tip-item"><i class="fa fa-check-circle"></i><span>Apply early — featured positions fill up quickly.</span></div>
+          </div>
+        </div>
+
+        <!-- Similar Jobs -->
+        <div class="job-summary-card">
+          <h3>Similar Jobs</h3>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <a href="apply.html" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:var(--radius);border:1px solid var(--border);transition:var(--transition);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:40px;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--border);flex-shrink:0;"><img src="https://themewagon.github.io/jobentry/img/com-logo-2.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div style="flex:1;">
+                <p style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:2px;">Full Stack Developer</p>
+                <span style="font-size:12px;color:var(--text-light);">BrandCo Media • $100k–130k</span>
+              </div>
+            </a>
+            <a href="apply.html" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:var(--radius);border:1px solid var(--border);transition:var(--transition);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:40px;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--border);flex-shrink:0;"><img src="https://themewagon.github.io/jobentry/img/com-logo-3.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div style="flex:1;">
+                <p style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:2px;">Backend Engineer (Node.js)</p>
+                <span style="font-size:12px;color:var(--text-light);">DesignHub • $95k–125k</span>
+              </div>
+            </a>
+            <a href="apply.html" style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:var(--radius);border:1px solid var(--border);transition:var(--transition);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='var(--border)'">
+              <div style="width:40px;height:40px;border-radius:8px;overflow:hidden;border:1px solid var(--border);flex-shrink:0;"><img src="https://themewagon.github.io/jobentry/img/com-logo-5.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
+              <div style="flex:1;">
+                <p style="font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:2px;">Cloud Architect</p>
+                <span style="font-size:12px;color:var(--text-light);">ArcCloud • $130k–170k</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Job<span>Entry</span></h3>
+          <p>Your trusted career partner connecting talent with opportunity.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="jobs.html">Browse Jobs</a></li>
+            <li><a href="apply.html">Apply Now</a></li>
+            <li><a href="employer-dashboard.html">Post a Job</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fa fa-map-marker-alt"></i><span>123 Business Ave, New York</span></li>
+            <li><i class="fa fa-phone"></i><span>+1 (800) 123-4567</span></li>
+            <li><i class="fa fa-envelope"></i><span>hello@jobentry.com</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2025 <a href="#">JobEntry</a>. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="index.html">Home</a><a href="#">Privacy</a><a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
